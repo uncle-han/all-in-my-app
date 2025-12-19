@@ -1,0 +1,37 @@
+{
+  "icon": "main/icons/all-in-my-app-logo-01.png",
+  "tooltip": "All In My App",
+  "menu": [
+    {
+      "label": "Show/Hide Window",
+      "action": "toggle-window"
+    },
+    {
+      "label": "Restart",
+      "action": "relaunch"
+    },
+    {
+      "type": "separator"
+    },
+    {
+      "label": "Scheduled Shutdown",
+      "type": "submenu",
+      "menu": [
+        { "label": "10 minutes", "action": "schedule-shutdown", "minutes": 10 },
+        { "label": "30 minutes", "action": "schedule-shutdown", "minutes": 30 },
+        { "label": "1 hour", "action": "schedule-shutdown", "minutes": 60 },
+        { "label": "6 hours", "action": "schedule-shutdown", "minutes": 360 },
+        { "label": "12 hours", "action": "schedule-shutdown", "minutes": 720 },
+        { "type": "separator" },
+        { "label": "Cancel scheduled shutdown", "action": "cancel-shutdown" }
+      ]
+    },
+    {
+      "type": "separator"
+    },
+    {
+      "label": "Quit",
+      "action": "quit"
+    }
+  ]
+}

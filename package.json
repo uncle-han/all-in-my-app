@@ -1,0 +1,83 @@
+{
+  "name": "all-in-my-app",
+  "version": "1.0.0",
+  "description": "An Electron application with a React frontend.",
+  "license": "ISC",
+  "author": "",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron --trace-warnings .",
+    "build": "webpack --mode production",
+    "predist": "npm run build",
+    "dev": "webpack serve --mode development",
+    "dist": "electron-builder",
+    "dist:win": "npm run predist && electron-builder --win --x64 --arm64",
+    "dist:mac": "npm run predist && electron-builder --mac --x64 --arm64",
+    "dist:linux": "npm run predist && electron-builder --linux --x64 --arm64",
+    "dist:all": "electron-builder --mac --win --linux --x64 --arm64",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^5.2.0",
+    "antd": "^5.4.0",
+    "electron-is-dev": "^3.0.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.14.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.28.5",
+    "@babel/preset-env": "^7.28.5",
+    "@babel/preset-react": "^7.28.5",
+    "babel-loader": "^8.3.0",
+    "webpack": "^5.88.2",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^4.15.1",
+    "style-loader": "^3.3.2",
+    "css-loader": "^6.8.1",
+    "copy-webpack-plugin": "^11.0.0",
+    "electron-builder": "^24.8.0",
+    "electron": "^25.3.1"
+  },
+  "build": {
+  "productName": "all_in_my_app",
+    "appId": "com.example.allinmyapp",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "build/**/*",
+      "src/main/**",
+      "src/config/**",
+      "package.json"
+    ],
+    "win": {
+      "artifactName": "${productName}_${version}_${arch}.${ext}",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64", "arm64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "target": [
+        { "target": "dmg", "arch": ["x64", "arm64"] },
+        { "target": "zip", "arch": ["x64", "arm64"] }
+      ]
+    },
+    "linux": {
+      "target": [
+        { "target": "AppImage", "arch": ["x64", "arm64"] },
+        { "target": "deb", "arch": ["x64", "arm64"] }
+      ]
+    }
+  },
+  "type": "commonjs"
+}
